@@ -38,6 +38,7 @@ OF SUCH DAMAGE.
 #include "gd32f30x_it.h"
 #include "main.h"
 #include "systick.h"
+#include "usb_cdc_app.h"
 
 /*!
     \brief      this function handles NMI exception
@@ -139,5 +140,38 @@ void PendSV_Handler(void)
 */
 void SysTick_Handler(void)
 {
-    delay_decrement();
+    systick_tick();
+}
+
+/*!
+    \brief      USB 高优先级中断的处理函数
+    \param[in]  无
+    \param[out] 无
+    \retval     无
+*/
+void USBD_HP_CAN0_TX_IRQHandler(void)
+{
+    usb_cdc_isr();
+}
+
+/*!
+    \brief      USB 低优先级中断的处理函数
+    \param[in]  无
+    \param[out] 无
+    \retval     无
+*/
+void USBD_LP_CAN0_RX0_IRQHandler(void)
+{
+    usb_cdc_isr();
+}
+
+/*!
+    \brief      USB 唤醒中断的处理函数
+    \param[in]  无
+    \param[out] 无
+    \retval     无
+*/
+void USBD_WKUP_IRQHandler(void)
+{
+    usb_cdc_isr();
 }

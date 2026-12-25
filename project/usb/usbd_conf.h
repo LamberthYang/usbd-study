@@ -45,6 +45,8 @@ USBD 外设独占 512 字节的包内存。缓冲区描述符表放在 BTABLE_OF
 #define BULK_RX_ADDR                0x100U
 #define BULK_TX_ADDR                0x140U
 
+#define USB_PULLUP              GPIOF
+#define USB_PULLUP_PIN          GPIO_PIN_0
 
 #endif
 

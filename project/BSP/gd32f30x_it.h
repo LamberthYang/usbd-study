@@ -59,5 +59,11 @@ void DebugMon_Handler(void);
 void PendSV_Handler(void);
 /* this function handles SysTick exception */
 void SysTick_Handler(void);
+/* USB 高优先级中断的处理函数 */
+void USBD_HP_CAN0_TX_IRQHandler(void);
+/* USB 低优先级中断的处理函数 */
+void USBD_LP_CAN0_RX0_IRQHandler(void);
+/* USB 唤醒中断的处理函数 */
+void USBD_WKUP_IRQHandler(void);
 
 #endif /* GD32F30X_IT_H */

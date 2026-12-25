@@ -546,6 +546,13 @@ $yaml.Add('# -------------------------------------------------------------------
 $yaml.Add('CompileFlags:')
 $yaml.Add('  Add:')
 foreach ($f in $flags) { $yaml.Add("    - '$f'") }
+$yaml.Add('---')
+$yaml.Add('If:')
+$yaml.Add('  PathMatch: .*\.h$')
+$yaml.Add('CompileFlags:')
+$yaml.Add('  Add:')
+$yaml.Add("    - '-x'")
+$yaml.Add("    - 'c-header'")
 
 $clangdFile = Join-Path $Root '.clangd'
 $clangdText = ($yaml -join "`r`n") + "`r`n"

@@ -46,5 +46,9 @@ void systick_config(void);
 void delay_1ms(uint32_t count);
 /* delay decrement */
 void delay_decrement(void);
+/* SysTick 中断的处理内容：推进毫秒计数和延时计数 */
+void systick_tick(void);
+/* 自 systick_config() 起经过的毫秒数 */
+uint32_t systick_get_ms(void);
 
 #endif /* SYS_TICK_H */

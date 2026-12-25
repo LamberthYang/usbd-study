@@ -340,7 +340,7 @@
               <MiscControls></MiscControls>
               <Define>GD32F30X_HD</Define>
               <Undefine></Undefine>
-              <IncludePath>.\BSP;..\firmware\GD32F30x_standard_peripheral\Include;.\APP;..\firmware\CMSIS;..\firmware\CMSIS\GD\GD32F30x\Include;.\usb</IncludePath>
+              <IncludePath>.\BSP;..\firmware\GD32F30x_standard_peripheral\Include;.\APP;..\firmware\CMSIS;..\firmware\CMSIS\GD\GD32F30x\Include;.\usb;.\lib;..\firmware\GD32F30x_usbd_library\device\Include;..\firmware\GD32F30x_usbd_library\usbd\Include;..\firmware\GD32F30x_usbd_library\class\device\cdc\Include</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -573,6 +573,61 @@
               <FileName>usbd_conf.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\usb\usbd_conf.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>lib</GroupName>
+          <Files>
+            <File>
+              <FileName>ring_buf.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\lib\ring_buf.c</FilePath>
+            </File>
+            <File>
+              <FileName>ring_buf.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\lib\ring_buf.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>FWM_USBD</GroupName>
+          <Files>
+            <File>
+              <FileName>usbd_core.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\firmware\GD32F30x_usbd_library\device\Source\usbd_core.c</FilePath>
+            </File>
+            <File>
+              <FileName>usbd_enum.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\firmware\GD32F30x_usbd_library\device\Source\usbd_enum.c</FilePath>
+            </File>
+            <File>
+              <FileName>usbd_pwr.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\firmware\GD32F30x_usbd_library\device\Source\usbd_pwr.c</FilePath>
+            </File>
+            <File>
+              <FileName>usbd_transc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\firmware\GD32F30x_usbd_library\device\Source\usbd_transc.c</FilePath>
+            </File>
+            <File>
+              <FileName>usbd_lld_core.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\firmware\GD32F30x_usbd_library\usbd\Source\usbd_lld_core.c</FilePath>
+            </File>
+            <File>
+              <FileName>usbd_lld_int.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\firmware\GD32F30x_usbd_library\usbd\Source\usbd_lld_int.c</FilePath>
+            </File>
+            <File>
+              <FileName>cdc_acm_core.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\firmware\GD32F30x_usbd_library\class\device\cdc\Source\cdc_acm_core.c</FilePath>
             </File>
           </Files>
         </Group>

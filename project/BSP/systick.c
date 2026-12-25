@@ -39,6 +39,8 @@ OF SUCH DAMAGE.
 #include "systick.h"
 
 volatile static uint32_t delay;
+/* 自 systick_config() 起已经过的毫秒数 */
+volatile static uint32_t systick_ms;
 
 /*!
     \brief      configure systick
@@ -83,4 +85,28 @@ void delay_decrement(void)
     if (0U != delay){
         delay--;
     }
+}
+
+/*!
+    \brief      SysTick 中断的处理内容，推进各个软件计时器
+    \param[in]  无
+    \param[out] 无
+    \retval     无
+*/
+void systick_tick(void)
+{
+    systick_ms++;
+
+    delay_decrement();
+}
+
+/*!
+    \brief      读取已经过的毫秒数
+    \param[in]  无
+    \param[out] 无
+    \retval     自 systick_config() 起经过的毫秒数
+*/
+uint32_t systick_get_ms(void)
+{
+    return systick_ms;
 }
