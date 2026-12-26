@@ -1,5 +1,4 @@
 #include "gd32f30x.h"
-#include "systick.h"
 #include "usb_cdc_app.h"
 #include "iap_config.h"
 #include "app_ota.h"
@@ -51,13 +50,6 @@ int main(void)
 }
 
 /* ---------- FreeRTOS 钩子函数 ---------- */
-
-/* SysTick 中断（1ms）里被 FreeRTOS 调用，继续驱动 BSP 的毫秒计数，
-   使 W25Q64 驱动里的 systick_get_ms() 等代码仍能正常工作 */
-void vApplicationTickHook(void)
-{
-    systick_tick();
-}
 
 /* 堆分配失败 */
 void vApplicationMallocFailedHook(void)
