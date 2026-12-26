@@ -1,13 +1,13 @@
 #include "gd32f30x.h"
 #include "systick.h"
-#include <stdio.h>
-#include "main.h"
 #include "usb_cdc_app.h"
+#include "iap_config.h"
+#include "app_ota.h"
 #include "FreeRTOS.h"
 #include "task.h"
 
 /*!
-    \brief      USB CDC 收发任务
+    \brief      USB CDC 收发任务（兼处理 OTA 协议命令）
     \param[in]  pvParameters: 未使用
     \param[out] none
     \retval     none
@@ -18,6 +18,7 @@ static void usb_cdc_thread(void *pvParameters)
 
     for (;;) {
         usb_cdc_task();
+        app_ota_task();
         vTaskDelay(pdMS_TO_TICKS(1));
     }
 }
@@ -30,9 +31,11 @@ static void usb_cdc_thread(void *pvParameters)
 */
 int main(void)
 {
-    /* 注意：SysTick 由 FreeRTOS 接管，不再调用 systick_config() */
+    /* App 链接在 0x08008000：在任何中断初始化之前重定位向量表 */
+    nvic_vector_table_set(NVIC_VECTTAB_FLASH, IAP_APP_OFFSET);
 
     usb_cdc_init();
+    app_ota_init();
 
     if (pdPASS != xTaskCreate(usb_cdc_thread, "usb_cdc", 512U, NULL, 2U, NULL)) {
         /* 堆不够创建任务 */
@@ -49,8 +52,8 @@ int main(void)
 
 /* ---------- FreeRTOS 钩子函数 ---------- */
 
-/* SysTick 中断（1ms）里被 FreeRTOS 调用，继续驱动 BSP 的软件毫秒计数，
-   使依赖 systick_get_ms() 的已有代码（如 W25Q64 驱动）仍能正常工作 */
+/* SysTick 中断（1ms）里被 FreeRTOS 调用，继续驱动 BSP 的毫秒计数，
+   使 W25Q64 驱动里的 systick_get_ms() 等代码仍能正常工作 */
 void vApplicationTickHook(void)
 {
     systick_tick();

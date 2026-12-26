@@ -80,9 +80,9 @@
             <nStopB2X>0</nStopB2X>
           </BeforeMake>
           <AfterMake>
-            <RunUserProg1>0</RunUserProg1>
+            <RunUserProg1>1</RunUserProg1>
             <RunUserProg2>0</RunUserProg2>
-            <UserProg1Name></UserProg1Name>
+            <UserProg1Name>D:\keil\keil5\ARM\ARMCLANG\bin\fromelf.exe --bin --output=.\Objects\Template.bin .\Objects\Template.axf</UserProg1Name>
             <UserProg2Name></UserProg2Name>
             <UserProg1Dos16Mode>0</UserProg1Dos16Mode>
             <UserProg2Dos16Mode>0</UserProg2Dos16Mode>
@@ -276,8 +276,8 @@
               </OCR_RVCT3>
               <OCR_RVCT4>
                 <Type>1</Type>
-                <StartAddress>0x8000000</StartAddress>
-                <Size>0x80000</Size>
+                <StartAddress>0x8008000</StartAddress>
+                <Size>0x77800</Size>
               </OCR_RVCT4>
               <OCR_RVCT5>
                 <Type>1</Type>
@@ -340,7 +340,7 @@
               <MiscControls></MiscControls>
               <Define>GD32F30X_HD</Define>
               <Undefine></Undefine>
-              <IncludePath>.\BSP;..\firmware\GD32F30x_standard_peripheral\Include;.\APP;..\firmware\CMSIS;..\firmware\CMSIS\GD\GD32F30x\Include;.\usb;.\lib;..\firmware\GD32F30x_usbd_library\device\Include;..\firmware\GD32F30x_usbd_library\usbd\Include;..\firmware\GD32F30x_usbd_library\class\device\cdc\Include;.\w25q64;..\firmware\FreeRTOS\include;..\firmware\FreeRTOS\portable\GCC\ARM_CM4F</IncludePath>
+              <IncludePath>.\BSP;..\firmware\GD32F30x_standard_peripheral\Include;.\APP;..\firmware\CMSIS;..\firmware\CMSIS\GD\GD32F30x\Include;.\usb;..\firmware\GD32F30x_usbd_library\device\Include;..\firmware\GD32F30x_usbd_library\usbd\Include;..\firmware\GD32F30x_usbd_library\class\device\cdc\Include;.\w25q64;.\iap;..\firmware\FreeRTOS\include;..\firmware\FreeRTOS\portable\GCC\ARM_CM4F</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -388,6 +388,11 @@
               <FileName>main.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\APP\main.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_ota.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\APP\app_ota.c</FilePath>
             </File>
             <File>
               <FileName>FreeRTOSConfig.h</FileName>
@@ -582,21 +587,6 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>lib</GroupName>
-          <Files>
-            <File>
-              <FileName>ring_buf.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\lib\ring_buf.c</FilePath>
-            </File>
-            <File>
-              <FileName>ring_buf.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\lib\ring_buf.h</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
           <GroupName>FWM_USBD</GroupName>
           <Files>
             <File>
@@ -693,6 +683,46 @@
               <FileName>heap_4.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\firmware\FreeRTOS\portable\MemMang\heap_4.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>IAP</GroupName>
+          <Files>
+            <File>
+              <FileName>iap_flash.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\iap\iap_flash.c</FilePath>
+            </File>
+            <File>
+              <FileName>iap_protocol.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\iap\iap_protocol.c</FilePath>
+            </File>
+            <File>
+              <FileName>iap_crc32.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\iap\iap_crc32.c</FilePath>
+            </File>
+            <File>
+              <FileName>iap_config.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\iap\iap_config.h</FilePath>
+            </File>
+            <File>
+              <FileName>iap_flash.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\iap\iap_flash.h</FilePath>
+            </File>
+            <File>
+              <FileName>iap_protocol.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\iap\iap_protocol.h</FilePath>
+            </File>
+            <File>
+              <FileName>iap_crc32.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\iap\iap_crc32.h</FilePath>
             </File>
           </Files>
         </Group>

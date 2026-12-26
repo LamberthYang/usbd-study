@@ -25,7 +25,7 @@ CompileFlags:
     - '-ID:/code/gd32f303/usbd-study/firmware/CMSIS'
     - '-ID:/code/gd32f303/usbd-study/firmware/CMSIS/GD/GD32F30x/Include'
     - '-ID:/code/gd32f303/usbd-study/project/usb'
-    - '-ID:/code/gd32f303/usbd-study/project/lib'
+    - '-ID:/code/gd32f303/usbd-study/project/iap'
     - '-ID:/code/gd32f303/usbd-study/firmware/GD32F30x_usbd_library/device/Include'
     - '-ID:/code/gd32f303/usbd-study/firmware/GD32F30x_usbd_library/usbd/Include'
     - '-ID:/code/gd32f303/usbd-study/firmware/GD32F30x_usbd_library/class/device/cdc/Include'

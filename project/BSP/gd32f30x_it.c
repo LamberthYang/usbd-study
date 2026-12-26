@@ -36,7 +36,6 @@ OF SUCH DAMAGE.
 */
 
 #include "gd32f30x_it.h"
-#include "main.h"
 #include "usb_cdc_app.h"
 
 /*!

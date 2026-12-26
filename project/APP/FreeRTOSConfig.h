@@ -6,9 +6,8 @@
       - 时钟：SystemCoreClock = 120MHz，SysTick 1ms 一个 tick；
       - FreeRTOS 接管 SVC / PendSV / SysTick 三个异常（见文件末尾的宏映射），
         因此 gd32f30x_it.c 中同名的三个函数已经删除；
-      - 不再调用 BSP 的 systick_config()；原 BSP 的 1ms 时基
-        systick_get_ms()/delay_1ms() 由 vApplicationTickHook() 里的
-        systick_tick() 继续驱动（见 main.c）；
+      - SysTick 由 FreeRTOS 接管；BSP 的 1ms 时基 systick_get_ms() 由
+        vApplicationTickHook() 里的 systick_tick() 继续驱动（见 main.c）；
       - 中断优先级：NVIC 使用 4 位抢占优先级（PRIGROUP_PRE4_SUB0）。
         优先级数值 0~4 的中断不能调用 FreeRTOS 的 ...FromISR() API；
         数值 5~15 的中断可以。USB 三个中断已在 usb 的 NVIC 配置中改成

@@ -40,15 +40,9 @@ OF SUCH DAMAGE.
 
 #include <stdint.h>
 
-/* configure systick */
-void systick_config(void);
-/* delay a time in milliseconds */
-void delay_1ms(uint32_t count);
-/* delay decrement */
-void delay_decrement(void);
-/* SysTick 中断的处理内容：推进毫秒计数和延时计数 */
+/* SysTick 1ms 中断里调用（由 FreeRTOS 的 vApplicationTickHook 驱动），推进毫秒计数 */
 void systick_tick(void);
-/* 自 systick_config() 起经过的毫秒数 */
+/* 读取自调度器启动以来经过的毫秒数 */
 uint32_t systick_get_ms(void);
 
 #endif /* SYS_TICK_H */

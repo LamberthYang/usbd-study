@@ -1,3 +1,4 @@
+#include "gd32f30x.h"
 #include "usbd_core.h"
 #include "usbd_enum.h"
 #include "usbd_lld_int.h"
@@ -279,12 +280,56 @@ uint16_t usb_cdc_write(const uint8_t *buf, uint16_t len)
 }
 
 /*!
-    \brief      还有多少收到的字节等着被读走
+    \brief      发送是否已经空闲
     \param[in]  无
     \param[out] 无
-    \retval     字节数
+    \retval     1 = 发送队列为空且最后一次 IN 传输已完成；0 = 还有数据未发完
 */
-uint16_t usb_cdc_rx_available(void)
+uint8_t usb_cdc_tx_idle(void)
 {
-    return ring_count(&cdc_rx_ring);
+    usb_cdc_handler *h = cdc_handler();
+
+    if ((0U == usb_cdc_configured()) || (NULL == h)) {
+        return 1U;
+    }
+
+    return ((0U == ring_count(&cdc_tx_ring)) && (1U == h->packet_sent)) ? 1U : 0U;
+}
+
+/*!
+    \brief      强制让 USB 主机检测到断开（用于复位前触发重新枚举）
+    \param[in]  无
+    \param[out] 无
+    \retval     无
+
+    本板 D+ 的 1.5k 上拉常接在 3.3V 上，MCU 复位时 D+ 仍为高电平，主机不会认为
+    设备断开，也就不会重新枚举（OTA 在 Bootloader/App 之间跳转时会因此失联）。
+    这里把 USDDP(PA12) 临时配置为推挽输出并拉低约几毫秒，主机检测到断开后再复位，
+    复位后 PA12 恢复默认高阻，D+ 被上拉为高，主机会重新枚举新固件。
+*/
+void usb_cdc_disconnect(void)
+{
+    volatile uint32_t i;
+
+    /* 状态置为未连接；如果板子实际用 GPIO 控制上拉也会被拉低 */
+    usbd_disconnect(&usb_cdc_dev);
+
+    /* 关闭 USBD 外设（CTL_SETRST | CTL_CLOSE），让 PA11/PA12 彻底释放回 GPIO；
+       只关 RCU_USBD 时钟不够，USB 收发器可能还占着引脚，拉低 PA12 不会生效 */
+    usbd_core_deinit(&usb_cdc_dev);
+
+    /* 关闭 USB 中断和 USBD 时钟，接管 PA12(USBDP) */
+    nvic_irq_disable((uint8_t)USBD_LP_CAN0_RX0_IRQn);
+    nvic_irq_disable((uint8_t)USBD_HP_CAN0_TX_IRQn);
+    nvic_irq_disable((uint8_t)USBD_WKUP_IRQn);
+    rcu_periph_clock_disable(RCU_USBD);
+
+    /* 拉低 D+，保持约几毫秒供主机检测断开（120MHz 下约 8ms） */
+    rcu_periph_clock_enable(RCU_GPIOA);
+    gpio_init(GPIOA, GPIO_MODE_OUT_PP, GPIO_OSPEED_2MHZ, GPIO_PIN_12);
+    gpio_bit_reset(GPIOA, GPIO_PIN_12);
+
+    for (i = 0U; i < 240000U; i++) {
+        __NOP();
+    }
 }

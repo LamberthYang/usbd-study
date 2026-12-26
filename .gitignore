@@ -3,6 +3,11 @@
 # ============================================================
 project/Objects/
 project/Listings/
+project/bootloader/Objects/
+project/bootloader/Listings/
+tools/ota_host/OtaHost.exe
+tools/ota_host/OtaHost.log
+tools/__pycache__/
 
 # 若以后换个目录编译，这些产物同样不该入库
 *.o

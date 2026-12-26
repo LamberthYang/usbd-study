@@ -35,60 +35,13 @@ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSI
 OF SUCH DAMAGE.
 */
 
-#include "gd32f30x.h"
 #include "systick.h"
 
-volatile static uint32_t delay;
-/* 自 systick_config() 起已经过的毫秒数 */
+/* 自 FreeRTOS 调度器启动以来已经过的毫秒数 */
 volatile static uint32_t systick_ms;
 
 /*!
-    \brief      configure systick
-    \param[in]  none
-    \param[out] none
-    \retval     none
-*/
-void systick_config(void)
-{
-    /* setup systick timer for 1000Hz interrupts */
-    if (SysTick_Config(SystemCoreClock / 1000U)){
-        /* capture error */
-        while (1){
-        }
-    }
-    /* configure the systick handler priority */
-    NVIC_SetPriority(SysTick_IRQn, 0x00U);
-}
-
-/*!
-    \brief      delay a time in milliseconds
-    \param[in]  count: count in milliseconds
-    \param[out] none
-    \retval     none
-*/
-void delay_1ms(uint32_t count)
-{
-    delay = count;
-
-    while(0U != delay){
-    }
-}
-
-/*!
-    \brief      delay decrement
-    \param[in]  none
-    \param[out] none
-    \retval     none
-*/
-void delay_decrement(void)
-{
-    if (0U != delay){
-        delay--;
-    }
-}
-
-/*!
-    \brief      SysTick 中断的处理内容，推进各个软件计时器
+    \brief      SysTick 1ms 中断的处理内容，推进毫秒计数
     \param[in]  无
     \param[out] 无
     \retval     无
@@ -96,15 +49,13 @@ void delay_decrement(void)
 void systick_tick(void)
 {
     systick_ms++;
-
-    delay_decrement();
 }
 
 /*!
     \brief      读取已经过的毫秒数
     \param[in]  无
     \param[out] 无
-    \retval     自 systick_config() 起经过的毫秒数
+    \retval     自调度器启动以来经过的毫秒数
 */
 uint32_t systick_get_ms(void)
 {
