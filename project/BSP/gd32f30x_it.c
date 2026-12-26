@@ -37,7 +37,6 @@ OF SUCH DAMAGE.
 
 #include "gd32f30x_it.h"
 #include "main.h"
-#include "systick.h"
 #include "usb_cdc_app.h"
 
 /*!
@@ -104,13 +103,11 @@ void UsageFault_Handler(void)
 
 /*!
     \brief      this function handles SVC exception
+    \note       实际由 FreeRTOS port 提供（FreeRTOSConfig.h 里映射 vPortSVCHandler）
     \param[in]  none
     \param[out] none
     \retval     none
 */
-void SVC_Handler(void)
-{
-}
 
 /*!
     \brief      this function handles DebugMon exception
@@ -124,24 +121,19 @@ void DebugMon_Handler(void)
 
 /*!
     \brief      this function handles PendSV exception
+    \note       实际由 FreeRTOS port 提供（FreeRTOSConfig.h 里映射 xPortPendSVHandler）
     \param[in]  none
     \param[out] none
     \retval     none
 */
-void PendSV_Handler(void)
-{
-}
 
 /*!
     \brief      this function handles SysTick exception
+    \note       实际由 FreeRTOS port 提供（FreeRTOSConfig.h 里映射 xPortSysTickHandler）
     \param[in]  none
     \param[out] none
     \retval     none
 */
-void SysTick_Handler(void)
-{
-    systick_tick();
-}
 
 /*!
     \brief      USB 高优先级中断的处理函数

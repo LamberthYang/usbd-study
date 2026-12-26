@@ -37,17 +37,20 @@ void usb_gpio_config(void)
 
 void usb_nvic_config(void)
 {
-    /* 2 位做抢占优先级、2 位做子优先级 */
-    nvic_priority_group_set(NVIC_PRIGROUP_PRE2_SUB2);
-    
+    /* FreeRTOS 要求 4 位全部作为抢占优先级，子优先级为 0 */
+    nvic_priority_group_set(NVIC_PRIGROUP_PRE4_SUB0);
+
+    /* 数值 5~15 的中断允许调用 FreeRTOS 的 ...FromISR() API，
+       这里三个 USB 中断都放在该范围内，同时保持原来的相对优先级：
+       高优先级线 > 低优先级线 > 唤醒线 */
     /* 低优先级线：复位、枚举、批量传输 */
-    nvic_irq_enable((uint8_t)USBD_LP_CAN0_RX0_IRQn, 2U, 0U);
+    nvic_irq_enable((uint8_t)USBD_LP_CAN0_RX0_IRQn, 6U, 0U);
 
     /* 高优先级线：双缓冲端点的传输完成 */
-    nvic_irq_enable((uint8_t)USBD_HP_CAN0_TX_IRQn, 1U, 0U);
+    nvic_irq_enable((uint8_t)USBD_HP_CAN0_TX_IRQn, 5U, 0U);
 
     /* 唤醒线：USB 挂起之后的恢复信号，要离开收发器的低功耗状态就靠它 */
-    nvic_irq_enable((uint8_t)USBD_WKUP_IRQn, 3U, 0U);
+    nvic_irq_enable((uint8_t)USBD_WKUP_IRQn, 7U, 0U);
 
 }
 

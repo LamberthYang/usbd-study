@@ -29,6 +29,8 @@ CompileFlags:
     - '-ID:/code/gd32f303/usbd-study/firmware/GD32F30x_usbd_library/device/Include'
     - '-ID:/code/gd32f303/usbd-study/firmware/GD32F30x_usbd_library/usbd/Include'
     - '-ID:/code/gd32f303/usbd-study/firmware/GD32F30x_usbd_library/class/device/cdc/Include'
+    - '-ID:/code/gd32f303/usbd-study/firmware/FreeRTOS/include'
+    - '-ID:/code/gd32f303/usbd-study/firmware/FreeRTOS/portable/GCC/ARM_CM4F'
     - '-isystem'
     - 'D:/keil/keil5/ARM/ARMCLANG/include'
 ---
