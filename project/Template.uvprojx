@@ -340,7 +340,7 @@
               <MiscControls></MiscControls>
               <Define>GD32F30X_HD</Define>
               <Undefine></Undefine>
-              <IncludePath>.\BSP;..\firmware\GD32F30x_standard_peripheral\Include;.\APP;..\firmware\CMSIS;..\firmware\CMSIS\GD\GD32F30x\Include;.\usb;.\lib;..\firmware\GD32F30x_usbd_library\device\Include;..\firmware\GD32F30x_usbd_library\usbd\Include;..\firmware\GD32F30x_usbd_library\class\device\cdc\Include</IncludePath>
+              <IncludePath>.\BSP;..\firmware\GD32F30x_standard_peripheral\Include;.\APP;..\firmware\CMSIS;..\firmware\CMSIS\GD\GD32F30x\Include;.\usb;.\lib;..\firmware\GD32F30x_usbd_library\device\Include;..\firmware\GD32F30x_usbd_library\usbd\Include;..\firmware\GD32F30x_usbd_library\class\device\cdc\Include;.\w25q64</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -628,6 +628,21 @@
               <FileName>cdc_acm_core.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\firmware\GD32F30x_usbd_library\class\device\cdc\Source\cdc_acm_core.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>w25q64</GroupName>
+          <Files>
+            <File>
+              <FileName>w25q64.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\w25q64\w25q64.c</FilePath>
+            </File>
+            <File>
+              <FileName>w25q64.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\w25q64\w25q64.h</FilePath>
             </File>
           </Files>
         </Group>

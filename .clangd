@@ -1,0 +1,40 @@
+# ---------------------------------------------------------------------------
+# .clangd —— 由 tools/clangd-setup.ps1 自动生成，请勿手工修改
+# 工程  : Template.uvprojx   target: gd32f303ret6
+# 芯片  : GD32F303RE   Cortex-M4   gnu99
+#
+# 改完 Keil 工程（加头文件目录 / 宏定义 / 换芯片）后，重跑一次：
+#     tools\clangd-setup.cmd
+#
+# 为什么是绝对路径：没有 compile_commands.json 时，clangd 把编译命令的
+# 工作目录当成“源文件所在目录”，相对路径的 -I 会全部失效。
+# 换电脑或挪动目录后，重跑脚本刷新即可。
+# ---------------------------------------------------------------------------
+CompileFlags:
+  Add:
+    - '--target=arm-none-eabi'
+    - '-mthumb'
+    - '-mcpu=cortex-m4'
+    - '-mfpu=fpv4-sp-d16'
+    - '-mfloat-abi=hard'
+    - '-std=gnu99'
+    - '-DGD32F30X_HD'
+    - '-ID:/code/gd32f303/usbd-study/project/BSP'
+    - '-ID:/code/gd32f303/usbd-study/firmware/GD32F30x_standard_peripheral/Include'
+    - '-ID:/code/gd32f303/usbd-study/project/APP'
+    - '-ID:/code/gd32f303/usbd-study/firmware/CMSIS'
+    - '-ID:/code/gd32f303/usbd-study/firmware/CMSIS/GD/GD32F30x/Include'
+    - '-ID:/code/gd32f303/usbd-study/project/usb'
+    - '-ID:/code/gd32f303/usbd-study/project/lib'
+    - '-ID:/code/gd32f303/usbd-study/firmware/GD32F30x_usbd_library/device/Include'
+    - '-ID:/code/gd32f303/usbd-study/firmware/GD32F30x_usbd_library/usbd/Include'
+    - '-ID:/code/gd32f303/usbd-study/firmware/GD32F30x_usbd_library/class/device/cdc/Include'
+    - '-isystem'
+    - 'D:/keil/keil5/ARM/ARMCLANG/include'
+---
+If:
+  PathMatch: .*\.h$
+CompileFlags:
+  Add:
+    - '-x'
+    - 'c-header'
